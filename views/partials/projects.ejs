@@ -1,139 +1,102 @@
-<!-- Bento Grid — Everything at a glance -->
-<section class="bento" id="about">
+<%
+  // One list drives the markup; main.js reads data-t on each skill to rank projects for a role.
+  const projects = [
+    {
+      title: 'Semantic Job Search', href: '#semantic-search',
+      ctx: 'Personal project, 2026',
+      desc: 'Hybrid keyword and vector search over a job index that changes all day, with a re-ranker that explains every result. 32.5 ms median search.',
+      links: [['Live search', 'https://semantic-job-search-production.up.railway.app'], ['Code', 'https://github.com/Venkatesh-122/semantic-job-search']],
+      tags: [['python','Python'],['fastapi','FastAPI'],['postgresql','PostgreSQL'],['pgvector','pgvector'],['embeddings','Embeddings'],['vector search','Vector search'],['full-text search','Full-text search'],['ranking','Ranking'],['evaluation','Evaluation'],['pytest','pytest'],['docker','Docker'],['deployment','Deployment']]
+    },
+    {
+      title: 'JobPilot', href: '#jobpilot',
+      ctx: 'Personal project, 2026',
+      desc: 'A chat agent that searches, saves and remembers jobs by calling validated tools over PostgreSQL. It can only mention jobs a tool returned.',
+      links: [['Live demo', 'https://jop-pilot.onrender.com'], ['Code', 'https://github.com/Venkatesh-122/Jop_Pilot']],
+      tags: [['python','Python'],['llm','LLM agents'],['tool calling','Tool calling'],['claude api','Claude API'],['fastapi','FastAPI'],['pydantic','Pydantic'],['postgresql','PostgreSQL'],['full-text search','Full-text search'],['pytest','pytest'],['docker','Docker'],['deployment','Deployment']]
+    },
+    {
+      title: 'Dynamic CMS platform',
+      ctx: 'Freelance, BCM Ecoweave, 2025–26',
+      desc: 'A content management system with a drag-and-drop page builder for 23 section types, role-based access, a media library and version history. Delivered in three months.',
+      links: [], note: 'Client work, private code',
+      tags: [['react','React'],['node.js','Node.js'],['mongodb','MongoDB'],['javascript','JavaScript'],['rest api','REST API'],['access control','Access control'],['docker','Docker'],['deployment','Deployment']]
+    },
+    {
+      title: 'Image captioning and segmentation',
+      ctx: 'Internship, Zidio Development, 2025',
+      desc: 'Writes a caption for an image and draws pixel-level masks around each object, using Transformers and Mask R-CNN, served through FastAPI with CUDA.',
+      links: [['Code', 'https://github.com/Venkatesh-122/Image_Captioning_and_Segmentation']],
+      tags: [['python','Python'],['computer vision','Computer vision'],['transformers','Transformers'],['mask r-cnn','Mask R-CNN'],['pytorch','PyTorch'],['cuda','CUDA'],['fastapi','FastAPI']]
+    },
+    {
+      title: 'Smart parking system',
+      ctx: 'Personal project',
+      desc: 'Finds free spaces from a camera feed with Mask R-CNN, maps vehicles to virtual slots, classifies their size, flags violations and calculates the fee.',
+      links: [],
+      tags: [['python','Python'],['computer vision','Computer vision'],['mask r-cnn','Mask R-CNN'],['pytorch','PyTorch'],['cuda','CUDA'],['fastapi','FastAPI']]
+    },
+    {
+      title: 'Healthcare recommendation system',
+      ctx: 'Internship, Zidio Development, 2025',
+      desc: 'Predicts one of 41 diseases from 132 symptoms with an SVM at 74% accuracy, and suggests medication and diet through a Flask API.',
+      links: [['Code', 'https://github.com/Venkatesh-122/Healthcare_Recommendation_System']],
+      tags: [['python','Python'],['machine learning','Machine learning'],['scikit-learn','scikit-learn'],['classification','Classification'],['flask','Flask'],['rest api','REST API']]
+    },
+    {
+      title: 'Network intrusion detection',
+      ctx: 'Personal project',
+      desc: 'Detects four kinds of network attack (DoS, probe, R2L and U2R) with Random Forest, SVM and XGBoost, trained on the NSL-KDD dataset.',
+      links: [['Code', 'https://github.com/Venkatesh-122/Network_Intrusion_Detection_System_using_ML']],
+      tags: [['python','Python'],['machine learning','Machine learning'],['security','Network security'],['scikit-learn','scikit-learn'],['xgboost','XGBoost'],['classification','Classification'],['evaluation','Evaluation']]
+    },
+    {
+      title: 'Amazon sales analysis',
+      ctx: 'Internship, InnoByte Services, 2025',
+      desc: 'Found the top-selling categories, regional trends and operational gaps in Amazon sales data.',
+      links: [],
+      tags: [['python','Python'],['pandas','Pandas'],['data analysis','Data analysis'],['visualisation','Visualisation']]
+    }
+  ];
+%>
+<section class="section" id="projects" aria-labelledby="projects-title">
   <div class="wrap">
-    <span class="bento-label">At a Glance</span>
-    <h2 class="bento-title">Skills, Experience & Projects</h2>
+    <header class="sec-head">
+      <h2 id="projects-title">All projects, ranked for your role</h2>
+      <p class="lede">Pick the role you’re hiring for. The list re-orders by how many of that role’s skills each project uses and says why, the same way my search engine explains its results.</p>
+    </header>
 
-    <div class="bento-grid">
-
-      <!-- About / Education — Wide card -->
-      <div class="b-card b-span-8 rv">
-        <div class="b-icon" style="background:var(--accent-dim);color:var(--accent)">🎓</div>
-        <h3>B.Tech in AI & Machine Learning</h3>
-        <p>Dhanalakshmi Srinivasan University · 2023 – 2027 (Expected) · 3rd Year · CGPA: 8.10</p>
-        <p style="margin-top:8px;font-size:.74rem;color:var(--text-3)">Coursework: Neural Networks, Deep Learning, Machine Learning, Data Analytics, IoT</p>
-        <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start">
-          <div>
-            <span style="font-size:.65rem;font-weight:700;color:var(--text-2);letter-spacing:.8px;text-transform:uppercase;display:block;margin-bottom:4px">Location</span>
-            <span class="b-tag b-tag-green">Perambalur, TN</span>
-          </div>
-          <div>
-            <span style="font-size:.65rem;font-weight:700;color:var(--text-2);letter-spacing:.8px;text-transform:uppercase;display:block;margin-bottom:4px">Languages</span>
-            <div class="b-tags" style="margin-top:0">
-              <span class="b-tag">English</span>
-              <span class="b-tag">Hindi</span>
-              <span class="b-tag">Telugu</span>
-              <span class="b-tag">Tamil</span>
-              <span class="b-tag">Japanese (Basics)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Certs — Compact card -->
-      <div class="b-card b-span-4 rv rv-d1" id="certifications">
-        <div class="b-icon" style="background:var(--cat-purple-dim);color:var(--cat-purple)">🏅</div>
-        <h3>Certifications</h3>
-        <div class="b-certs" style="margin-top:8px">
-          <div class="b-cert"><span>☁️</span><div><h4>AWS Cloud Foundations</h4></div></div>
-          <div class="b-cert"><span>🍃</span><div><h4>MongoDB (Multiple)</h4></div></div>
-          <div class="b-cert"><span>🤖</span><div><h4>IBM AI Fundamentals</h4></div></div>
-          <div class="b-cert"><span>🏆</span><div><h4>Int'l Conference Winner</h4></div></div>
-          <div class="b-cert"><span>🔬</span><div><h4>ML Materials Discovery</h4></div></div>
-        </div>
-      </div>
-
-      <!-- Skills Row -->
-      <div class="b-card b-span-3 rv" id="skills">
-        <div class="b-icon" style="background:var(--accent-dim);color:var(--accent)">🧠</div>
-        <h3>AI & ML</h3>
-        <div class="b-tags">
-          <span class="b-tag">Python</span><span class="b-tag">PyTorch (Basics)</span><span class="b-tag">TensorFlow (Basics)</span><span class="b-tag">Scikit-learn</span><span class="b-tag">Computer Vision</span><span class="b-tag">Java Core</span>
-        </div>
-      </div>
-      <div class="b-card b-span-3 rv rv-d1">
-        <div class="b-icon" style="background:var(--cat-green-dim);color:var(--cat-green)">🌐</div>
-        <h3>Web & Backend</h3>
-        <div class="b-tags">
-          <span class="b-tag b-tag-green">FastAPI</span><span class="b-tag b-tag-green">HTML</span><span class="b-tag b-tag-green">CSS</span><span class="b-tag b-tag-green">JavaScript (Basics)</span>
-        </div>
-      </div>
-      <div class="b-card b-span-3 rv rv-d2">
-        <div class="b-icon" style="background:var(--cat-purple-dim);color:var(--cat-purple)">☁️</div>
-        <h3>DB & Cloud</h3>
-        <div class="b-tags">
-          <span class="b-tag b-tag-purple">MongoDB</span><span class="b-tag b-tag-purple">SQL</span><span class="b-tag b-tag-purple">Cloudinary</span><span class="b-tag b-tag-purple">IBM Cloud</span><span class="b-tag b-tag-purple">Docker</span>
-        </div>
-      </div>
-      <div class="b-card b-span-3 rv rv-d3">
-        <div class="b-icon" style="background:var(--cat-orange-dim);color:var(--cat-orange)">🔧</div>
-        <h3>Tools</h3>
-        <div class="b-tags">
-          <span class="b-tag b-tag-orange">CUDA</span><span class="b-tag b-tag-orange">Git</span><span class="b-tag b-tag-orange">Power BI</span><span class="b-tag b-tag-orange">AWS Cloud</span>
-        </div>
-      </div>
-
-      <!-- Experience -->
-      <div class="b-card b-span-4 rv">
-        <div class="b-icon" style="background:var(--cat-green-dim);color:var(--cat-green)">💼</div>
-        <h3>Experience</h3>
-        <div class="b-timeline" style="margin-top:10px">
-          <div class="b-exp">
-            <div class="b-exp-head"><h4>Freelance Web Developer</h4><span class="b-date">Dec '25 – Feb '26</span></div>
-            <div class="b-company">BCM Ecoweave Pvt. Ltd. <span class="b-location">· Remote</span></div>
-            <p>Built Dynamic CMS with <strong>23+ customizable sections</strong>, drag-and-drop builder, RBAC, Cloudinary media pipeline. Delivered in 3 months. Tech: React + Node.js + MongoDB.</p>
-          </div>
-          <div class="b-exp">
-            <div class="b-exp-head"><h4>Data Science & Analytics Intern</h4><span class="b-date">Aug – Nov '25</span></div>
-            <div class="b-company">Zidio Development <span class="b-location">· Remote</span></div>
-            <p>Developed AI Image Captioning (Transformers + Mask R-CNN) and Healthcare Predictor (SVM, <strong>74% accuracy</strong>, 41 diseases). Deployed via FastAPI + CUDA.</p>
-          </div>
-          <div class="b-exp">
-            <div class="b-exp-head"><h4>Data Analyst Intern</h4><span class="b-date">Oct '25</span></div>
-            <div class="b-company">InnoByte Services <span class="b-location">· Remote</span></div>
-            <p>Analyzed Amazon sales data using Python (Pandas, NumPy, Matplotlib, Seaborn). Identified top-performing categories and geographical trends.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Projects -->
-      <div class="b-card b-span-8 rv rv-d1" id="projects">
-        <div class="b-icon" style="background:var(--accent-dim);color:var(--accent)">🚀</div>
-        <h3>Featured Projects</h3>
-        <div class="b-projects" style="margin-top:10px">
-          <div class="b-proj">
-            <div class="b-proj-head"><span>🅿️</span><h4>Smart Parking System</h4></div>
-            <p>Real-time parking system using <strong>Mask R-CNN</strong> for instance segmentation. Virtual slot mapping with IoU, vehicle size classification, violation detection, duration tracking, and fee calculation.</p>
-            <div class="b-proj-tags"><span class="b-tag">PyTorch</span><span class="b-tag b-tag-green">FastAPI</span><span class="b-tag b-tag-orange">CUDA</span></div>
-            <a href="https://github.com/venkatesh-122" target="_blank" class="b-proj-link"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>Code</a>
-          </div>
-          <div class="b-proj">
-            <div class="b-proj-head"><span>🌐</span><h4>Dynamic CMS Platform</h4></div>
-            <p>Production-grade CMS with drag-and-drop builder for <strong>23+ section types</strong>. Implemented RBAC, Cloudinary CDN, global theme engine. <strong>Delivered in 3 months</strong> as freelance for BCM Ecoweave.</p>
-            <div class="b-proj-tags"><span class="b-tag b-tag-green">React</span><span class="b-tag b-tag-purple">MongoDB</span><span class="b-tag b-tag-orange">Docker</span></div>
-            <a href="https://github.com/venkatesh-122" target="_blank" class="b-proj-link"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>Code</a>
-          </div>
-          <div class="b-proj">
-            <div class="b-proj-head"><span>🧠</span><h4>Image Captioning & Seg</h4></div>
-            <p>AI system generating captions and pixel-level segmentation masks via Transformers + Mask R-CNN. Deployed with FastAPI, <strong>CUDA-accelerated inference</strong>.</p>
-            <div class="b-proj-tags"><span class="b-tag">Transformers</span><span class="b-tag b-tag-green">FastAPI</span></div>
-            <a href="https://github.com/Venkatesh-122/Image_Captioning_and_Segmentation" target="_blank" class="b-proj-link"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>Code</a>
-          </div>
-          <div class="b-proj">
-            <div class="b-proj-head"><span>🏥</span><h4>Healthcare Recommender</h4></div>
-            <p>ML disease predictor handling <strong>41 diseases from 132 symptoms</strong> using SVM — <strong>74% accuracy</strong>. Flask API with medication & diet recommendations.</p>
-            <div class="b-proj-tags"><span class="b-tag">Scikit-learn</span><span class="b-tag b-tag-green">Flask</span></div>
-            <a href="https://github.com/Venkatesh-122/Healthcare_Recommendation_System" target="_blank" class="b-proj-link"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>Code</a>
-          </div>
-          <div class="b-proj">
-            <div class="b-proj-head"><span>🔒</span><h4>Network Intrusion Detection</h4></div>
-            <p>ML system detecting <strong>4 attack categories</strong> (DoS, Probe, R2L, U2R) using Random Forest, SVM & XGBoost on NSL-KDD dataset.</p>
-            <div class="b-proj-tags"><span class="b-tag">Random Forest</span><span class="b-tag">XGBoost</span></div>
-            <a href="https://github.com/Venkatesh-122/Network_Intrusion_Detection_System_using_ML" target="_blank" class="b-proj-link"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>Code</a>
-          </div>
-        </div>
-      </div>
-
+    <div class="roles" role="group" aria-label="Rank projects for a role">
+      <button type="button" data-role="all" aria-pressed="true">Everything</button>
+      <button type="button" data-role="aiml" aria-pressed="false">AI / ML engineer</button>
+      <button type="button" data-role="backend" aria-pressed="false">Backend engineer</button>
+      <button type="button" data-role="search" aria-pressed="false">Search</button>
+      <button type="button" data-role="llm" aria-pressed="false">LLM agents</button>
+      <button type="button" data-role="cv" aria-pressed="false">Computer vision</button>
+      <button type="button" data-role="web" aria-pressed="false">Full-stack</button>
+      <button type="button" data-role="data" aria-pressed="false">Data science</button>
     </div>
+    <p class="rank-status" id="rankStatus" aria-live="polite">Showing all <%= projects.length %> projects, newest and largest first.</p>
+
+    <ol class="plist" id="plist">
+      <% projects.forEach(function (p, i) { %>
+      <li class="pitem" data-order="<%= i %>">
+        <span class="prank" aria-hidden="true"><%= i + 1 %></span>
+        <div class="pmain">
+          <h3><% if (p.href) { %><a href="<%= p.href %>"><%= p.title %></a><% } else { %><%= p.title %><% } %></h3>
+          <p class="pctx"><%= p.ctx %></p>
+          <p class="pdesc"><%= p.desc %></p>
+          <ul class="ptags" aria-label="Skills used">
+            <% p.tags.forEach(function (t) { %><li data-t="<%= t[0] %>"><%= t[1] %></li><% }) %>
+          </ul>
+          <p class="pwhy" hidden></p>
+        </div>
+        <div class="plinks">
+          <% p.links.forEach(function (l) { %><a href="<%= l[1] %>" target="_blank" rel="noopener"><%= l[0] %><span class="sr-only"> for <%= p.title %></span></a><% }) %>
+          <% if (p.note) { %><span class="pnolink"><%= p.note %></span><% } %>
+        </div>
+      </li>
+      <% }) %>
+    </ol>
   </div>
 </section>

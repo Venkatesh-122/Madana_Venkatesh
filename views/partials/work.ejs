@@ -1,0 +1,198 @@
+<section class="section" id="work">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2>Featured work</h2>
+      <p class="lede">Two halves of one job-search product. JobPilot holds the conversation and decides what to do. Semantic Job Search finds the jobs that match what a person means, not only what they type. Both are online, and every number below was measured on the running system.</p>
+    </header>
+
+    <!-- Case study: Semantic Job Search -->
+    <article class="case" id="semantic-search" aria-labelledby="sjs-title">
+      <header class="case-head">
+        <div class="case-title">
+          <h3 id="sjs-title">Semantic Job Search</h3>
+          <p class="case-sum">A search service for a job-search chat assistant. It finds jobs by the words a person types and by what they mean, re-ranks them for that person, and explains every result in one line.</p>
+          <p class="case-ctx">Personal project, December 2026</p>
+        </div>
+        <div class="case-links">
+          <a class="btn" href="https://semantic-job-search-production.up.railway.app" target="_blank" rel="noopener">Try the live search</a>
+          <a class="btn btn-ghost" href="https://github.com/Venkatesh-122/semantic-job-search" target="_blank" rel="noopener">Read the code</a>
+        </div>
+      </header>
+
+      <div class="case-body">
+        <div class="case-story">
+          <h4>The problem</h4>
+          <p>People and postings use different words: “someone to own our data pipelines” should find “Data Engineer: ETL, Airflow”. Yet city names and skills like C++ must still match exactly. Thousands of postings change every day, and an agent in the middle of a conversation needs an answer in milliseconds, with a reason.</p>
+
+          <h4>What I built</h4>
+          <ul class="ticks">
+            <li>Two retrievers in one PostgreSQL database: full-text search on a weighted index, and vector search on bge-small embeddings with an HNSW index. Reciprocal Rank Fusion merges the two lists.</li>
+            <li>A re-ranker that blends relevance with skill overlap, location, freshness and experience, and writes a one-line explanation for each result.</li>
+            <li>An incremental sync. Two hashes decide what to update and what to re-embed, and every change lands in one short transaction, so a search never sees a half-updated index.</li>
+            <li>Benchmarks for latency per stage, recall against exact search up to 100,000 vectors, and search quality on labelled queries.</li>
+          </ul>
+
+          <figure class="chart" aria-labelledby="sync-cap">
+            <figcaption id="sync-cap"><strong>Sync cost follows the change, not the size of the index</strong><span>Seconds per run, real model on CPU</span></figcaption>
+            <table class="bars">
+              <thead class="sr-only"><tr><th scope="col">Run</th><th scope="col">Seconds</th><th scope="col">What happened</th></tr></thead>
+              <tbody>
+                <tr tabindex="0" data-tip="1,535 rows read, 1,500 jobs embedded"><th scope="row">First full load</th><td><span class="bar" style="--v:52.3"></span><span class="bar-val">52.3 s</span></td><td class="sr-only">1,500 jobs embedded</td></tr>
+                <tr tabindex="0" data-tip="75 new, 120 changed: only 45 needed the model"><th scope="row">Next day’s feed, 195 jobs changed</th><td><span class="bar" style="--v:4.6"></span><span class="bar-val">4.6 s</span></td><td class="sr-only">45 jobs re-embedded</td></tr>
+                <tr tabindex="0" data-tip="0 jobs embedded, 0 rows written"><th scope="row">Same feed again</th><td><span class="bar" style="--v:0.2"></span><span class="bar-val">0.2 s</span></td><td class="sr-only">nothing written</td></tr>
+              </tbody>
+            </table>
+          </figure>
+
+          <figure class="chart" aria-labelledby="lat-cap">
+            <figcaption id="lat-cap"><strong>Where one 32.5 ms hybrid search goes</strong><span>Median milliseconds per stage, 28 queries × 5 runs</span></figcaption>
+            <div class="seg" role="list" aria-label="Median time per stage of one hybrid search">
+              <span role="listitem" tabindex="0" class="seg-part s-embed" style="--v:13.9" data-tip="Embed the query: 13.9 ms, 43%" aria-label="Embed the query: 13.9 ms, 43%">13.9</span>
+              <span role="listitem" tabindex="0" class="seg-part s-vector" style="--v:9.2" data-tip="Vector search: 9.2 ms, 28%" aria-label="Vector search: 9.2 ms, 28%">9.2</span>
+              <span role="listitem" tabindex="0" class="seg-part s-keyword" style="--v:6.4" data-tip="Keyword search: 6.4 ms, 20%" aria-label="Keyword search: 6.4 ms, 20%">6.4</span>
+              <span role="listitem" tabindex="0" class="seg-part s-other" style="--v:3.0" data-tip="Fetch, re-rank and overhead: 3.0 ms, 9%" aria-label="Fetch, re-rank and overhead: 3.0 ms, 9%">3.0</span>
+            </div>
+            <ul class="legend">
+              <li><i class="sw s-embed"></i>Embed the query</li>
+              <li><i class="sw s-vector"></i>Vector search</li>
+              <li><i class="sw s-keyword"></i>Keyword search</li>
+              <li><i class="sw s-other"></i>Fetch, re-rank, overhead</li>
+            </ul>
+          </figure>
+        </div>
+
+        <aside class="case-numbers" aria-labelledby="sjs-num">
+          <h4 id="sjs-num">Measured</h4>
+          <dl class="nums">
+            <div><dt>32.5 ms</dt><dd>median hybrid search, end to end (p95 38.6 ms)</dd></div>
+            <div><dt>91 ms</dt><dd>median search on the live site</dd></div>
+            <div><dt>1.000</dt><dd>recall@10 of the vector index against exact search</dd></div>
+            <div><dt>50–90×</dt><dd>faster than exact search at 100,000 vectors, same recall</dd></div>
+            <div><dt>0.15 → 0.48</dt><dd>keyword nDCG@10 after the evaluation found a missing field</dd></div>
+            <div><dt>150</dt><dd>automated tests passing, including the real model</dd></div>
+          </dl>
+          <p class="note">Live on Railway with a Neon database, both in Virginia. A search makes about ten database round trips in a row, so the app sits next to its database: from 300&nbsp;ms away, one search took about 3&nbsp;seconds.</p>
+        </aside>
+      </div>
+
+      <ul class="stack" aria-label="Built with">
+        <li>Python 3.11</li><li>FastAPI</li><li>PostgreSQL 16</li><li>pgvector (HNSW)</li><li>bge-small-en-v1.5</li><li>SQLAlchemy 2</li><li>Alembic</li><li>pytest</li><li>Docker Compose</li><li>Railway</li><li>Neon</li>
+      </ul>
+
+      <details class="decisions">
+        <summary>Design decisions and their trade-offs</summary>
+        <dl>
+          <div><dt>PostgreSQL with pgvector, not a separate vector database</dt><dd>Jobs are relational and filtered by salary, city and status. One transactional store holds the filters, full-text search, vectors and the sync, so nothing has to be kept consistent between two systems. A dedicated engine pays off at hundreds of millions of vectors.</dd></div>
+          <div><dt>HNSW, not IVFFlat</dt><dd>IVFFlat learns cluster centres when the index is built. In an index that changes all day they go stale and recall drifts. HNSW takes inserts one at a time with stable recall, for about two to three times the memory.</dd></div>
+          <div><dt>Rank fusion, not a weighted score</dt><dd>Keyword rank and cosine similarity sit on different, query-dependent scales. Reciprocal Rank Fusion uses only ranks, has one parameter and needs no labelled data.</dd></div>
+          <div><dt>Two hashes per job</dt><dd>Most feed updates touch salary or dates. One hash decides the cheap row update; the second covers the embedded text, model and chunk settings and decides the expensive re-embed. Switching models re-embeds everything automatically.</dd></div>
+        </dl>
+      </details>
+    </article>
+
+    <!-- Case study: JobPilot -->
+    <article class="case" id="jobpilot" aria-labelledby="jp-title">
+      <header class="case-head">
+        <div class="case-title">
+          <h3 id="jp-title">JobPilot</h3>
+          <p class="case-sum">A conversational job-search agent. You describe the job you want in a sentence; an LLM decides what to do, and tested code does it: searching a database of job postings, saving the ones you like and remembering your preferences.</p>
+          <p class="case-ctx">Personal project, December 2026</p>
+        </div>
+        <div class="case-links">
+          <a class="btn" href="https://jop-pilot.onrender.com" target="_blank" rel="noopener">Try the live demo</a>
+          <a class="btn btn-ghost" href="https://github.com/Venkatesh-122/Jop_Pilot" target="_blank" rel="noopener">Read the code</a>
+        </div>
+      </header>
+
+      <div class="case-body">
+        <div class="case-story">
+          <h4>The problem</h4>
+          <p>A bare LLM makes a poor job board. It doesn’t know today’s jobs, it invents plausible companies and salaries, it can’t save anything, and it answers in free text that an app can’t trust.</p>
+
+          <h4>What I built</h4>
+          <ul class="ticks">
+            <li>An agent loop where Claude calls five tools: search jobs, get details, save a job, list saved jobs and update the profile. Tool schemas come from Pydantic models, so what the model sees is exactly what the code enforces.</li>
+            <li>Guardrails in code, not in the prompt. Arguments are validated before anything runs, a user can only touch their own data, and a reply may only mention job ids that a tool actually returned.</li>
+            <li>Bounded cost: at most six LLM calls per turn, a 120-second deadline, retries with backoff and jitter, and a safe fallback reply.</li>
+            <li>Memory: the last ten messages, plus a stored profile that is rebuilt into the prompt on every turn.</li>
+          </ul>
+
+          <figure class="transcript" aria-labelledby="jp-cap">
+            <figcaption id="jp-cap"><strong>How a conversation flows</strong><span>Illustrative example. Lines starting with an arrow happen behind the scenes.</span></figcaption>
+            <ol>
+              <li class="t-you"><span class="who">You</span><p>Find Python backend jobs in Bengaluru paying at least 12 LPA</p></li>
+              <li class="t-tool"><code>→ search_jobs(query="python backend", locations=["Bengaluru"], min_salary=1200000)</code><code>← 3 jobs: 244, 346, 219</code></li>
+              <li class="t-bot"><span class="who">JobPilot</span><p>Here are 3 roles in Bengaluru. Any preferred company size?</p></li>
+              <li class="t-you"><span class="who">You</span><p>Save the second one</p></li>
+              <li class="t-tool"><code>→ save_job(job_id=346)</code><code class="t-note">“the second one” resolved from memory</code></li>
+              <li class="t-you"><span class="who">You</span><p>I also know Kubernetes, remember that</p></li>
+              <li class="t-tool"><code>→ update_profile(skills=[…, "Kubernetes"])</code><code class="t-note">future searches rank Kubernetes jobs a little higher</code></li>
+            </ol>
+          </figure>
+        </div>
+
+        <aside class="case-numbers" aria-labelledby="jp-num">
+          <h4 id="jp-num">Measured</h4>
+          <dl class="nums">
+            <div><dt>108</dt><dd>automated tests passing, run against a fake LLM</dd></div>
+            <div><dt>≤ 6</dt><dd>LLM calls per turn, then a guaranteed reply</dd></div>
+            <div><dt>5</dt><dd>tools the agent can call, each validated</dd></div>
+            <div><dt>76 ms</dt><dd>the service’s own time per turn, without the model</dd></div>
+            <div><dt>400</dt><dd>synthetic job postings across 10 database tables</dd></div>
+            <div><dt>3</dt><dd>real bugs found while writing the tests</dd></div>
+          </dl>
+          <p class="note">The public demo runs the built-in offline mode, a keyword search with no LLM, so it costs nothing to keep online. It sleeps when idle, so the first visit can take up to a minute.</p>
+        </aside>
+      </div>
+
+      <ul class="stack" aria-label="Built with">
+        <li>Python 3.11</li><li>FastAPI</li><li>Pydantic v2</li><li>SQLAlchemy 2</li><li>Alembic</li><li>PostgreSQL 16</li><li>Claude API</li><li>pytest</li><li>Docker</li><li>Render</li><li>Neon</li>
+      </ul>
+
+      <details class="decisions">
+        <summary>Design decisions and their trade-offs</summary>
+        <dl>
+          <div><dt>Check the reply, repair once, then fall back</dt><dd>Prompts ask; code guarantees. A reply that breaks the JSON contract or cites an unknown job gets one repair attempt, then a safe fixed reply. Cost stays bounded and the user always gets an answer.</dd></div>
+          <div><dt>Commit points around the LLM</dt><dd>No database transaction or lock is held while the model thinks. The user’s message, each tool call and the reply commit separately.</dd></div>
+          <div><dt>A provider-neutral LLM client</dt><dd>The loop only knows an interface. Claude, an offline stand-in and a test fake all plug into it, so the whole stack runs and is tested without an API key.</dd></div>
+          <div><dt>OR search, not AND</dt><dd>Matching every word found 29 of 400 jobs for “python backend”: too few for vague chat requests. Matching any word, with ranking, keeps the right jobs in reach.</dd></div>
+        </dl>
+      </details>
+    </article>
+  </div>
+</section>
+
+<section class="section section-findings" id="findings" aria-labelledby="findings-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 id="findings-title">What measuring caught</h2>
+      <p class="lede">None of these came from reading the code. Each showed up because a number looked wrong or a step was tried for real, and each now has a guard so it can’t come back.</p>
+    </header>
+    <ul class="findings">
+      <li>
+        <p class="delta"><span class="sr-only">From </span><s>609 ms</s><span class="sr-only"> to </span><span class="after">51 ms</span></p>
+        <h3>Eight threads on one CPU</h3>
+        <p>Before going live I ran the container under the free host’s limits. PyTorch started eight threads that took turns on a single core. One setting on the host, one thread, fixed it.</p>
+        <p class="from">Semantic Job Search</p>
+      </li>
+      <li>
+        <p class="delta"><span class="sr-only">Keyword search quality from </span><s>0.152</s><span class="sr-only"> to </span><span class="after">0.483</span></p>
+        <h3>The city keyword search couldn’t see</h3>
+        <p>The first evaluation scored keyword search far below vector search. Location was missing from the full-text index. A migration added it, and keyword quality more than tripled.</p>
+        <p class="from">Semantic Job Search</p>
+      </li>
+      <li>
+        <p class="delta delta-text">Recall fell as the search got more thorough</p>
+        <h3>A baseline that wasn’t exact</h3>
+        <p>That is impossible against a true exact search. The database driver had quietly prepared the statement and Postgres kept reusing an old plan, so the “exact” baseline was really the index. The benchmark now checks every plan, and the app always plans with the real query.</p>
+        <p class="from">Semantic Job Search</p>
+      </li>
+      <li>
+        <p class="delta delta-text">Unseen job ids passed the check</p>
+        <h3>A guard that trusted hidden messages</h3>
+        <p>Memory counted job ids from replies the model was never shown, which weakened the check that stops invented jobs. Both now read the same message window.</p>
+        <p class="from">JobPilot</p>
+      </li>
+    </ul>
+  </div>
+</section>
